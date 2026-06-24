@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้า 2 พัฒนาตนเอง</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #FFF8DC; /* สีครีมเหมือนหน้าแรก */
+            font-family: 'Prompt', sans-serif;
+            color: #333333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: #0056b3;
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666666;
+            font-size: 1.1rem;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        /* ส่วนของปุ่มนำทาง */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .btn-nav {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.95rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn-nav:hover {
+            background-color: #003d82;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: #4a5568;
+        }
+        .btn-secondary:hover {
+            background-color: #2d3748;
+        }
+
+        /* ตกแต่งส่วนรายการ (List) */
+        ul, ol {
+            max-width: 450px;
+            margin: 20px auto;
+            padding-left: 40px;
+            font-size: 1.1rem;
+            color: #2d3748;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        ul li {
+            list-style-type: square; /* เปลี่ยนจุดหน้าหัวข้อเป็นสี่เหลี่ยมเพิ่มความเท่ */
+            color: #0056b3;
+        }
+        ul li span {
+            color: #2d3748; /* ให้ข้อความข้างในเป็นสีปกติ */
+        }
+
+        ol li {
+            font-weight: bold;
+            color: #ff4d4d; /* ไฮไลท์ตัวเลขให้เด่นขึ้น */
+        }
+        ol li span {
+            font-weight: normal;
+            color: #2d3748;
+        }
+
+        /* ตกแต่งรูปภาพ */
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .section-divider {
+            border: 0;
+            height: 1px;
+            background: #e0e0e0;
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="nav-buttons">
+        <button class="btn-nav btn-secondary" onclick="document.location='index.html'">กลับหน้าแรก</button> 
+        <button class="btn-nav" onclick="document.location='page3.html'">ไปหน้า 3</button> 
+    </div>
+
+    <h1>รายการทักษะที่ต้องการพัฒนา</h1>
+    <p class="subtitle">เป้าหมายและทักษะที่ตนเองตั้งใจจะฝึกฝน</p>
+
+    <ul>
+        <li><span>เตะตะกร้อ</span></li>
+        <li><span>ตั้งใจเรียน</span></li>
+        <li><span>ลดการเล่นเกม</span></li>
+        <li><span>ฝึกพูดหลายภาษา</span></li>
+        <li><span>เขียนโค้ด</span></li>
+    </ul> 
+
+    <img src="S__3530758.jpg" alt="รูปภาพประกอบทักษะ" width="450">
+
+    <hr class="section-divider">
+
+    <h1>อันดับอาชีพที่อยากเป็นในอนาคต</h1>
+    <p class="subtitle">เส้นทางอาชีพและความฝันที่อยากจะทำ</p>
+
+    <ol>
+        <li><span>เกมเมอร์</span></li>
+        <li><span>มีธุรกิจเป็นของตัวเอง</span></li>
+        <li><span>เป็น CEO</span></li>
+        <li><span>ตั้งบริษัทของตัวเอง</span></li>
+        <li><span>เป็นนักแข่งเกม (E-Sports)</span></li>
+    </ol> 
+
+    <img src="S__14614530.jpg" alt="รูปภาพประกอบอาชีพในอนาคต" width="450">
+
+</div>
+
+</body>
+</html>

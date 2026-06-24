@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้า 3 ตารางกิจวัตร</title>
+    <!-- นำเข้าฟอนต์ Prompt ให้สวยงามเข้าเซ็ตกับหน้าอื่นๆ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #FFF8DC; /* สีครีมละมุน */
+            font-family: 'Prompt', sans-serif;
+            color: #333333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: #0056b3;
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            color: #4a5568;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 400;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        /* ส่วนของปุ่มนำทาง */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .btn-nav {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.95rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn-nav:hover {
+            background-color: #003d82;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: #4a5568;
+        }
+        .btn-secondary:hover {
+            background-color: #2d3748;
+        }
+
+        /* ตกแต่งตารางให้ดูโมเดิร์น */
+        table {
+            width: 100%; /* ปรับเป็น 100% ของกล่องข้อความเพื่อให้รองรับมือถือได้ดีขึ้น */
+            max-width: 600px;
+            margin: 20px auto;
+            border-collapse: collapse;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden; /* เพื่อให้ขอบตารางมนตาม border-radius */
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        /* ตกแต่งหัวตาราง */
+        th {
+            background-color: #0056b3;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* ใส่เส้นขอบลางบางๆ ให้แต่ละแถว */
+        tr {
+            border-bottom: 1px solid #dddddd;
+        }
+
+        /* ไฮไลท์สีสลับแถว (แถวคู่) เพื่อให้อ่านง่ายขึ้น */
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        /* เปลี่ยนสีพื้นหลังเวลาเอาเมาส์ไปชี้ที่แถวนั้นๆ */
+        tr:hover {
+            background-color: #f1f5f9;
+            transition: 0.2s;
+        }
+
+        /* เปลี่ยนสีตัวอักษรเฉพาะวันหยุดให้เด่นขึ้น */
+        .weekend {
+            color: #ff4d4d;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ปุ่มเมนูนำทาง -->
+    <div class="nav-buttons">
+        <button class="btn-nav btn-secondary" onclick="document.location='index.html'">กลับหน้าแรก</button> 
+        <button class="btn-nav" onclick="document.location='page2.html'">กลับไปหน้า 2</button> 
+    </div>
+
+    <h1>หน้า 3</h1>
+    <h2>ตารางกิจวัตรประจำสัปดาห์</h2>
+
+    <!-- ส่วนของตารางข้อมูล -->
+    <table>
+        <thead>
+            <tr>
+                <th>วัน</th>
+                <th>เวลา</th> 
+                <th>กิจกรรม</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="weekend">อาทิตย์</td>
+                <td>10:00 - 14:00</td>
+                <td>ออกกำลังกาย</td>
+            </tr>
+            <tr>
+                <td>จันทร์</td>
+                <td>8:00 - 16:00</td>
+                <td>เรียน</td>
+            </tr>
+            <tr>
+                <td>อังคาร</td>
+                <td>8:00 - 16:00</td>
+                <td>เรียน</td>
+            </tr>
+            <tr>
+                <td>พุธ</td>
+                <td>8:00 - 16:00</td>
+                <td>เรียน</td>
+            </tr>
+            <tr>
+                <td>พฤหัสบดี</td>
+                <td>8:00 - 16:00</td>
+                <td>เรียน</td>
+            </tr>
+            <tr>
+                <td>ศุกร์</td>
+                <td>8:00 - 13:00</td>
+                <td>เรียน</td>
+            </tr>
+            <tr>
+                <td class="weekend">เสาร์</td>
+                <td>8:00 - 10:00</td>
+                <td>ซักผ้าตากผ้า</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

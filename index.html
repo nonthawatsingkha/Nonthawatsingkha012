@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แนะนำตัวเอง</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #FFF8DC;
+            font-family: 'Prompt', 'Courier New', sans-serif;
+            color: #333333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            /* เพิ่มเพื่อให้องค์ประกอบภายในจัดกลางได้ง่าย */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* CSS สำหรับทำให้รูปภาพเป็นวงกลม */
+        .profile-pic {
+            width: 300px; /* ปรับขนาดความกว้างตามต้องการ */
+            height: 300px; /* ต้องเท่ากับความกว้างเพื่อให้เป็นวงกลมสมบูรณ์ */
+            object-fit: cover; /* ตัดส่วนรูปภาพให้พอดีกับกรอบ */
+            border-radius: 50%; /* ทำให้ขอบเป็นวงกลม */
+            border: 5px solid #0056b3; /* เพิ่มขอบสีตามสไตล์ */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 25px; /* เว้นระยะห่างด้านล่าง */
+            display: block;
+        }
+
+        h1, h2 {
+            color: #1a365d;
+            text-align: center;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 600;
+            width: 100%; /* ให้เต็มความกว้าง container */
+        }
+
+        h1 {
+            font-family: 'Courier New', 'Prompt', monospace;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: #0056b3;
+            margin-top: 0; /* ลบ margin บนออก */
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-top: 30px;
+            border-bottom: 2px solid #f0e6d2;
+            padding-bottom: 8px;
+        }
+
+        p {
+            text-align: center;
+            color: #4a5568;
+            font-size: 1.1rem;
+            width: 100%;
+        }
+
+        .highlight-text {
+            color: #0056b3;
+            font-weight: bold;
+        }
+
+        .intro-box {
+            background-color: #f7fafc;
+            border-left: 5px solid #0056b3;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 25px 0;
+            text-align: left;
+            width: 90%; /* ปรับความกว้างกล่องข้อความ */
+        }
+
+        .intro-box p {
+            text-align: left;
+            margin: 0;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .btn-next {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-next:hover {
+            background-color: #e60000;
+            transform: translateY(-2px);
+        }
+
+        .media-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        video {
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        audio {
+            width: 320px;
+        }
+
+        a {
+            color: #0056b3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="S__4096004.jpg" alt="รูปโปรไฟล์ Mac" class="profile-pic">
+
+    <div class="btn-container">
+        <p style="color: #ff4d4d; margin-bottom: 10px;">อยากรู้จักมากขึ้นไหม คลิกเลย</p>
+        <button class="btn-next" onclick="document.location='page2.html'">Go to Page 2</button> 
+    </div>
+
+    <h1>My name is Nontawat Singkha</h1>
+    
+    <h2>วันเดือนปีเกิด</h2>
+    <p class="highlight-text">25/10/2552</p>
+    
+    <h2>อายุ</h2>
+    <p class="highlight-text" style="font-family: 'Courier New', monospace; font-size: 1.3rem;">16</p>
+    
+    <h2>สถาบันศึกษาปัจจุบัน</h2>
+    <p class="highlight-text">วิทยาลัยเทคนิคเชียงใหม่</p>
+    
+    <h2>สิ่งที่ชอบ</h2>
+    <p class="highlight-text">ชอบฟังเพลง ชอบเที่ยวกับเพื่อนๆ</p>
+ 
+    <h2>ลิ้งเฟสของฉัน</h2>
+    <p><a href="https://www.facebook.com/share/1Gy3x84puz/?mibextid=wwXIfr" target="_blank">Facebook ของผม</a></p>
+    
+    <h2>มาทำความรู้จักกับผมดีกว่าครับ</h2>
+    <div class="intro-box">
+        <p>สวัสดีครับ ผมชื่อเล่นชื่อ <b>แม๊ค</b> บ้านผมอยู่ที่ อำเภอสันป่าตอง หมู่บ้านชื่อว่าสันคอกช้าง ตำบลแม่ก๊า ผมมาจากโรงเรียนสันป่าตองวิทยาคม ผมชอบกีฬาตะกร้อและเตะบอล อาหารที่ชอบคือ KFC และสปาเก็ตตี้ ขอจบเพียงเท่านี้ครับ ขอบคุณครับ</p>
+    </div>
+   
+    <h2>วิดีโอและเสียง</h2>
+    
+    <div class="media-container">
+        <video width="320" height="240" controls>
+            <source src="803963551.755025.mp4" type="video/mp4">
+            <source src="803963551.755025.oog" type="video/ogg">
+            Your browser does not support the video tag.
+        </video>
+
+        <audio controls>
+            <source src="PUN - Living Death.oog" type="audio/ogg">
+            <source src="PUN - Living Death.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+</div>
+
+</body>
+</html>
