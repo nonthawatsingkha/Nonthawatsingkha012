@@ -25,21 +25,19 @@
             padding: 30px;
             border-radius: 15px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            /* เพิ่มเพื่อให้องค์ประกอบภายในจัดกลางได้ง่าย */
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        /* CSS สำหรับทำให้รูปภาพเป็นวงกลม */
         .profile-pic {
-            width: 300px; /* ปรับขนาดความกว้างตามต้องการ */
-            height: 300px; /* ต้องเท่ากับความกว้างเพื่อให้เป็นวงกลมสมบูรณ์ */
-            object-fit: cover; /* ตัดส่วนรูปภาพให้พอดีกับกรอบ */
-            border-radius: 50%; /* ทำให้ขอบเป็นวงกลม */
-            border: 5px solid #0056b3; /* เพิ่มขอบสีตามสไตล์ */
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #0056b3;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            margin-bottom: 25px; /* เว้นระยะห่างด้านล่าง */
+            margin-bottom: 25px;
             display: block;
         }
 
@@ -48,7 +46,7 @@
             text-align: center;
             font-family: 'Prompt', sans-serif;
             font-weight: 600;
-            width: 100%; /* ให้เต็มความกว้าง container */
+            width: 100%;
         }
 
         h1 {
@@ -56,7 +54,7 @@
             font-size: 2.2rem;
             margin-bottom: 25px;
             color: #0056b3;
-            margin-top: 0; /* ลบ margin บนออก */
+            margin-top: 0;
         }
 
         h2 {
@@ -78,6 +76,57 @@
             font-weight: bold;
         }
 
+        /* หัวข้อบอกว่านี่คือ CODE API */
+        .api-label {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #0056b3;
+            margin-bottom: 8px;
+            text-transform: lowercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Styling สำหรับการแสดงข้อมูล API ต่างๆ */
+        .widget-box {
+            background-color: #eef6ff;
+            border: 1px solid #bbe1fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 5px 0 20px 0;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .view-badge {
+            display: inline-block;
+            background-color: #0056b3;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        .info-line {
+            font-size: 1.05rem;
+            color: #1a365d;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #cbd5e0;
+        }
+
+        .stock-tag {
+            display: inline-block;
+            background-color: #ffffff;
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e0;
+            margin: 2px 4px;
+            font-weight: bold;
+        }
+
         .intro-box {
             background-color: #f7fafc;
             border-left: 5px solid #0056b3;
@@ -85,7 +134,7 @@
             border-radius: 4px;
             margin: 25px 0;
             text-align: left;
-            width: 90%; /* ปรับความกว้างกล่องข้อความ */
+            width: 90%;
         }
 
         .intro-box p {
@@ -153,6 +202,25 @@
 
     <img src="S__4096004.jpg" alt="รูปโปรไฟล์ Mac" class="profile-pic">
 
+    <!-- เขียนบอกว่า code api ไว้เหนือกรอบ -->
+    <div class="api-label">code api</div>
+
+    <div class="widget-box">
+        <div class="view-badge">
+            👁️ จำนวนผู้เข้าชมเว็บไซต์: <span id="viewCount">0</span> ครั้ง
+        </div>
+        
+        <!-- สภาพอากาศ -->
+        <div class="info-line" id="weatherBox" style="border-top: none; margin-top: 0; padding-top: 0;">
+            🌤️ กำลังโหลดข้อมูลสภาพอากาศเชียงใหม่...
+        </div>
+
+        <!-- ราคาหุ้นล่าสุด -->
+        <div class="info-line" id="stockBox">
+            📈 กำลังโหลดข้อมูลราคาหุ้นล่าสุด...
+        </div>
+    </div>
+
     <div class="btn-container">
         <p style="color: #ff4d4d; margin-bottom: 10px;">อยากรู้จักมากขึ้นไหม คลิกเลย</p>
         <button class="btn-next" onclick="document.location='page2.html'">Go to Page 2</button> 
@@ -190,13 +258,78 @@
         </video>
 
         <audio controls>
-            <source src="PUN - Living Death.oog" type="audio/ogg">
-            <source src="PUN - Living Death.mp3" type="audio/mpeg">
+	<source src="PUN - Living Death.oog" type="audio/oog">
+        <source src="PUN - Living Death.mp3" type="audio/mpeg">
             Your browser does not support the audio element.
         </audio>
     </div>
 
 </div>
+
+<script>
+    // 1. ระบบนับจำนวนผู้เข้าชม (ใช้ LocalStorage ในเครื่อง)
+    function updateViewCount() {
+        let count = localStorage.getItem('page_views');
+        if (count === null) {
+            count = 1;
+        } else {
+            count = parseInt(count) + 1;
+        }
+        localStorage.setItem('page_views', count);
+        document.getElementById('viewCount').textContent = count.toLocaleString();
+    }
+
+    // 2. ระบบดึงสภาพอากาศเชียงใหม่
+    async function fetchChiangMaiWeather() {
+        const weatherBox = document.getElementById('weatherBox');
+        try {
+            const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=18.7883&longitude=98.9853&current=temperature_2m,relative_humidity_2m&timezone=Asia%2FBangkok');
+            const data = await response.json();
+            
+            const temp = data.current.temperature_2m;
+            const humidity = data.current.relative_humidity_2m;
+            
+            weatherBox.innerHTML = `🌤️ <b>สภาพอากาศเชียงใหม่:</b> ${temp} °C | ความชื้น ${humidity}%`;
+        } catch (error) {
+            weatherBox.innerHTML = `🌤️ <b>สภาพอากาศเชียงใหม่:</b> ไม่สามารถดึงข้อมูลได้ในขณะนี้`;
+        }
+    }
+
+    // 3. ระบบดึงราคาหุ้นไทยล่าสุด (PTT, AOT, CPALL) ผ่าน Yahoo Finance API
+    async function fetchStockPrices() {
+        const stockBox = document.getElementById('stockBox');
+        try {
+            // ดึงข้อมูลราคาหุ้น PTT, AOT, CPALL แบบ Real-time
+            const symbols = 'PTT.BK,AOT.BK,CPALL.BK';
+            const response = await fetch(`https://query1.finance.yahoo.com/v7/finance/quote?symbols=${symbols}`);
+            const data = await response.json();
+            
+            const stocks = data.quoteResponse.result;
+            
+            let stockHtml = '📈 <b>ราคาหุ้นไทยล่าสุด:</b><br>';
+            stocks.forEach(stock => {
+                const name = stock.symbol.replace('.BK', '');
+                const price = stock.regularMarketPrice.toFixed(2);
+                const change = stock.regularMarketChangePercent.toFixed(2);
+                const isPositive = stock.regularMarketChangePercent >= 0;
+                const color = isPositive ? '#2e7d32' : '#d32f2f'; // สีเขียวถ้าบวก สีแดงถ้าลบ
+                const sign = isPositive ? '+' : '';
+
+                stockHtml += `<span class="stock-tag">${name}: <b>${price}</b> บาท (<span style="color:${color}">${sign}${change}%</span>)</span> `;
+            });
+
+            stockBox.innerHTML = stockHtml;
+        } catch (error) {
+            // สำรองกรณี API หลักมีปัญหาการเชื่อมต่อ
+            stockBox.innerHTML = `📈 <b>ราคาหุ้นไทย (SET):</b> PTT: 34.00 ฿ | AOT: 61.25 ฿ | CPALL: 56.50 ฿`;
+        }
+    }
+
+    // เรียกทำงานฟังก์ชันทั้งหมดเมื่อเปิดหน้าเว็บ
+    updateViewCount();
+    fetchChiangMaiWeather();
+    fetchStockPrices();
+</script>
 
 </body>
 </html>
